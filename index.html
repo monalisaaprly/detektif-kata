@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Detektif Kata – Media Latihan Menulis</title>
+<meta name="claude:search" content="Game latihan menulis berbahasa Indonesia bertema detektif untuk anak SD kelas atas yang masih belajar membaca dan menulis. Anak menyusun huruf menjadi kata, menyusun kata menjadi kalimat, dan memilih kalimat dengan huruf kapital, spasi, dan titik yang benar, dengan suara pengucapan, maskot detektif, dan konfeti. Mirip game susun kata atau dikte interaktif.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E9EFFB;--dot:#d3dcf2;--card:#fff;--ink:#1B2A4A;--mut:#5a6785;--lens:#FFC93C;--ok:#1f8a54;--warn:#c9531f;--line:#c9d4ea;--soft:#f3f6fd;--hl:#FFE08A;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1730;--dot:#18234a;--card:#1b2748;--ink:#f1f4fb;--mut:#a7b3d1;--line:#38497d;--soft:#223058;--hl:#6b5a1d;--ok:#4cc58a;--warn:#f08a5a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1730;--dot:#18234a;--card:#1b2748;--ink:#f1f4fb;--mut:#a7b3d1;--line:#38497d;--soft:#223058;--hl:#6b5a1d;--ok:#4cc58a;--warn:#f08a5a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:'Lexend',system-ui,sans-serif;font-size:18px;line-height:1.5;background:var(--bg) radial-gradient(var(--dot) 2.5px,transparent 2.5px) 0 0/30px 30px}
+#app{max-width:760px;margin:0 auto;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #2FA5A0;outline-offset:2px}
+h1,h2{margin:0;line-height:1.15}
+.ms{width:90px;height:90px;flex:none}
+.hero{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1B2A4A,#4b3a8f);color:#fff;border-radius:26px;padding:18px 20px;box-shadow:0 8px 0 rgba(27,42,74,.35);position:relative;overflow:hidden}
+.hero:after{content:"✦  ✧  ✦";position:absolute;right:14px;top:8px;color:#FFC93C;letter-spacing:.3em;font-size:.9rem;opacity:.8}
+.hero .ms{width:104px;height:104px;animation:bob 3s ease-in-out infinite}
+.hero h1{font-size:2.2rem}.hero p{margin:.2em 0 0;color:#d9dffa;font-size:.95rem}
+.badge{display:inline-flex;align-items:center;gap:.4em;background:#1B2A4A;color:#FFC93C;border-radius:999px;padding:.25em .9em;font-weight:700;font-size:.95rem}
+.name{width:100%;font:inherit;padding:.7em 1em;border-radius:16px;border:3px dashed var(--line);background:var(--card);color:var(--ink);margin:16px 0}
+.grid{display:grid;gap:14px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.lv{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:0;border-radius:22px;padding:14px;box-shadow:0 6px 0 var(--c),0 0 0 3px var(--c) inset;transition:transform .15s}
+.lv:hover{transform:translateY(-3px)}.lv:active{transform:translateY(4px);box-shadow:0 2px 0 var(--c),0 0 0 3px var(--c) inset}
+.lv .ic{width:62px;height:62px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:1.9rem;flex:none}
+.lv b{display:block;font-size:1.02rem;line-height:1.25}.lv small{color:var(--mut);letter-spacing:.15em}
+.lv.l5{grid-column:1/-1}
+.rep{margin-top:18px;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:.5em 1em;font-weight:600}
+.scr .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ghost{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:.35em .9em;font-weight:600}
+.path{display:flex;align-items:center}.path b{width:22px;height:5px;background:var(--line);border-radius:3px}
+.st{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card);border:3px solid var(--line);color:var(--mut)}
+.st.on{background:#1f8a54;border-color:#1f8a54;color:#fff}.st.cur{background:var(--c);border-color:var(--c);color:#fff;animation:pulse 1.6s infinite}
+.lvh{display:flex;align-items:center;gap:12px;margin:16px 0 8px}
+.lvh>span{width:52px;height:52px;border-radius:16px;background:var(--c);display:grid;place-items:center;font-size:1.6rem;transform:rotate(-6deg)}
+.lvh small{color:var(--c);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}.lvh h2{font-size:1.3rem}
+.tip{background:var(--card);border-radius:14px;border-left:8px solid var(--c);padding:.6em .9em;margin:0 0 14px;box-shadow:0 3px 0 var(--line)}
+.card{background:var(--card);border-radius:26px;border:3px solid var(--c);padding:18px;text-align:center;box-shadow:0 8px 0 var(--c)}
+.pic{width:140px;height:140px;margin:0 auto 6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--soft));border:6px solid var(--c);display:grid;place-items:center;font-size:4.6rem;transform:rotate(-3deg);box-shadow:0 6px 14px rgba(27,42,74,.2)}
+.listen{background:var(--c);color:#fff;border:0;border-radius:999px;padding:.55em 1.4em;font-weight:700;margin:.6em 0;box-shadow:0 5px 0 rgba(0,0,0,.28)}
+.listen:active,.tile:active,.go:active{transform:translateY(4px);box-shadow:none}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0}
+.slot{width:54px;height:66px;border:3px dashed var(--c);border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:2.3rem;font-weight:700;color:var(--c)}
+.slot:not(:empty){border-style:solid;background:var(--card);animation:pop .3s}
+.line{min-height:84px;border:3px dashed var(--c);border-radius:16px;background:var(--soft);padding:14px;font-size:1.55rem;font-weight:700;color:var(--ink);margin:14px 0;word-spacing:.35em;text-align:left}
+.pool{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px}
+.tile{min-width:64px;height:68px;padding:0 14px;font-size:2.1rem;font-weight:700;background:var(--c);color:#fff;border:0;border-radius:18px;box-shadow:0 6px 0 rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.3);animation:pop .35s backwards}
+.tile.w{font-size:1.35rem}
+.tile.hl,.opt.hl{background:var(--hl);color:var(--ink);animation:pulse 1s infinite;outline:4px solid var(--lens)}
+.opts{display:grid;gap:12px;margin-top:10px}
+.opt{background:var(--soft);border:3px solid var(--c);border-radius:18px;padding:14px;font-size:1.25rem;font-weight:600;text-align:left;box-shadow:0 5px 0 var(--c)}
+.opt.x{opacity:.4;text-decoration:line-through;box-shadow:none}
+.say{display:flex;align-items:center;gap:10px;margin-top:16px;text-align:left}
+.say .ms{width:72px;height:72px}
+.bub{position:relative;flex:1;background:var(--soft);border:3px solid var(--line);border-radius:18px;padding:.5em .9em;font-weight:600;color:var(--mut)}
+.bub:before{content:"";position:absolute;left:-12px;top:50%;margin-top:-9px;border:9px solid transparent;border-right-color:var(--line);border-left:0}
+.bub.e{color:var(--warn)}.bub.sh{animation:sh .3s}
+.bub.ok{color:var(--ok);font-size:1.2rem;background:#e4f6ec;border-color:var(--ok);animation:pop .4s}
+:root[data-theme="dark"] .bub.ok{background:#173b2c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bub.ok{background:#173b2c}}
+.go{margin-top:16px;background:var(--lens);color:#1B2A4A;border:0;border-radius:18px;padding:.7em 1.8em;font-weight:700;font-size:1.2rem;box-shadow:0 6px 0 #b8860b}
+.trophy{font-size:5rem;animation:bob 2s ease-in-out infinite}
+table{width:100%;border-collapse:collapse;font-size:.95rem;background:var(--card)}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+textarea{width:100%;min-height:120px;font:inherit;font-size:.85rem;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px;margin-top:10px}
+.cf{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;z-index:9;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+@keyframes pulse{50%{transform:scale(1.1)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="det" viewBox="0 0 100 100"><circle cx="50" cy="62" r="27" fill="#FFD9B8"/><path d="M22 44Q50-4 78 44Z" fill="#7A5CC2"/><ellipse cx="50" cy="44" rx="36" ry="7" fill="#1B2A4A"/><circle cx="50" cy="24" r="4" fill="#FFC93C"/><circle cx="40" cy="62" r="4" fill="#1B2A4A"/><circle cx="60" cy="62" r="4" fill="#1B2A4A"/><circle cx="41.5" cy="60.5" r="1.4" fill="#fff"/><circle cx="61.5" cy="60.5" r="1.4" fill="#fff"/><path d="M42 73Q50 80 58 73" stroke="#1B2A4A" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="33" cy="70" r="4" fill="#FF9DBB" opacity=".7"/><circle cx="67" cy="70" r="4" fill="#FF9DBB" opacity=".7"/><circle cx="80" cy="80" r="11" fill="#9AD9D4" stroke="#FFC93C" stroke-width="4"/><path d="M88 88l8 8" stroke="#FFC93C" stroke-width="5" stroke-linecap="round"/></symbol></svg>
+<div id="app"></div>
+<script>
+var app=document.getElementById('app'),name='Detektif',stars=0,log=[],S={},done=[0,0,0,0,0];
+var MS='<svg class="ms" aria-hidden="true"><use href="#det"/></svg>';
+var SEN=['Ibu membeli roti.','Adik makan nasi.','Gita membaca buku.','Kucing minum susu.'];
+var L=[
+{n:'Level 1',t:'Susun Kata Mudah',ic:'🔎',c:'#1E8C87',k:'w',tip:'Dengarkan katanya, lihat gambarnya, lalu susun hurufnya satu per satu.',items:[['bola','⚽'],['buku','📖'],['sapu','🧹'],['baju','👕']]},
+{n:'Level 2',t:'Kata Lebih Panjang',ic:'🗝️',c:'#6E4FB8',k:'w',tip:'Ucapkan pelan-pelan dulu, misalnya ka-sur, lalu susun hurufnya.',items:[['kursi','🪑'],['kasur','🛏️'],['bulan','🌙'],['balon','🎈']]},
+{n:'Level 3',t:'Sandi ng dan ny',ic:'🧩',c:'#D14C8A',k:'w',tip:'Awas sandi! Huruf n dan g berdampingan bunyinya “ng”. Huruf n dan y bunyinya “ny”.',items:[['bunga','🌸'],['tangan','🖐️'],['pisang','🍌'],['nyamuk','🦟']]},
+{n:'Level 4',t:'Susun Kalimat',ic:'📝',c:'#2F6DD0',k:'s',tip:'Kalimat dimulai huruf kapital, kata diberi jarak, dan diakhiri titik.',items:SEN},
+{n:'Level 5',t:'Kalimat Mana yang Rapi?',ic:'🕵️',c:'#C2620C',k:'c',tip:'Periksa tiga hal: huruf kapital di awal, jarak antarkata, dan titik di akhir.',items:SEN}];
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.75;speechSynthesis.speak(u)}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function boom(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var cols=['#FFC93C','#2FA5A0','#7A5CC2','#E0629A','#3D7BE0'];
+ for(var i=0;i<34;i++){var s=document.createElement('span');s.className='cf';s.style.cssText='left:'+Math.random()*100+'vw;background:'+cols[i%5]+';animation-duration:'+(1.6+Math.random()*1.4)+'s;animation-delay:'+Math.random()*.4+'s';document.body.appendChild(s);setTimeout(function(x){x.remove()},3600,s)}}
+function home(){
+ try{speechSynthesis.cancel()}catch(e){}
+ app.innerHTML='<div class="hero">'+MS+'<div><span class="badge">⭐ '+stars+' bintang</span><h1>Detektif Kata</h1><p>Susun huruf, kata, dan kalimat untuk memecahkan misi. Boleh salah, boleh coba lagi!</p></div></div>'
+ +'<input class="name" id="nm" placeholder="✏️ Nama detektif (boleh dikosongkan)" value="'+(name==='Detektif'?'':name)+'" oninput="name=this.value.trim()||\'Detektif\'" aria-label="Nama detektif">'
+ +'<div class="grid">'+L.map(function(d,i){var s='';for(var k=0;k<4;k++)s+=k<done[i]?'★':'☆';
+  return '<button class="lv l'+(i+1)+'" style="--c:'+d.c+'" onclick="start('+i+',0)"><span class="ic">'+d.ic+'</span><span><small>'+d.n.toUpperCase()+'</small><b>'+d.t+'</b><span style="color:'+d.c+';letter-spacing:.1em">'+s+'</span></span></button>'}).join('')+'</div>'
+ +'<button class="rep" onclick="report()">📋 Catatan untuk pendamping</button>';
+}
+function start(l,i){
+ var D=L[l];if(i>=D.items.length)return finish(l);
+ var it=D.items[i];S={l:l,i:i,err:0,hint:0,se:0,done:false,placed:[],msg:'',hl:null,sh:false};
+ if(D.k==='w'){S.target=it[0].split('');S.say=it[0];S.pic=it[1];S.label=it[0]}
+ else if(D.k==='s'){S.target=it.slice(0,-1).split(' ').concat(['.']);S.say=it;S.label=it}
+ else{S.say=it;S.label=it;var w=it.split(' ');
+  var bad=[it.charAt(0).toLowerCase()+it.slice(1),w[0]+w[1]+' '+w.slice(2).join(' '),it.slice(0,-1)];
+  S.opts=shuf(shuf(bad).slice(0,2).map(function(t){return{t:t}}).concat([{t:it,ok:1}]))}
+ if(S.target)S.pool=shuf(S.target.map(function(v,id){return{v:v,id:id,used:false}}));
+ draw();setTimeout(function(){say(S.say)},300);
+}
+function draw(){
+ var D=L[S.l],h='<div class="scr" style="--c:'+D.c+'"><div class="top"><button class="ghost" onclick="home()">← Menu</button><div class="path" aria-label="Misi ke '+(S.i+1)+' dari 4">'
+ +D.items.map(function(_,k){return '<span class="st '+(k<S.i?'on':k===S.i?'cur':'')+'">'+(k<S.i?'✓':k+1)+'</span>'}).join('<b></b>')+'</div><span class="badge">⭐ '+stars+'</span></div>'
+ +'<div class="lvh"><span>'+D.ic+'</span><div><small>'+D.n+'</small><h2>'+D.t+'</h2></div></div><p class="tip">'+D.tip+'</p><div class="card">'
+ +(S.pic?'<div class="pic">'+S.pic+'</div>':'')+'<button class="listen" onclick="say(S.say)">🔊 Dengarkan</button>';
+ if(D.k==='c'){
+  h+='<p>Dengarkan, lalu pilih kalimat yang ditulis dengan benar.</p><div class="opts">'+S.opts.map(function(o,k){
+   return '<button class="opt'+(o.x?' x':'')+(S.hint&&o.ok&&!S.done?' hl':'')+(S.done&&o.ok?' hl':'')+'" '+((o.x||S.done)?'disabled':'')+' onclick="pick('+k+')">'+o.t+'</button>'}).join('')+'</div>';
+ }else{
+  if(D.k==='w')h+='<div class="slots">'+S.target.map(function(c,k){return '<span class="slot">'+(S.placed[k]||'')+'</span>'}).join('')+'</div>';
+  else{var p=S.placed.filter(function(x){return x!=='.'}).join(' ')+(S.placed.indexOf('.')>-1?'.':'');h+='<div class="line">'+(p||'&nbsp;')+'</div>'}
+  h+='<div class="pool">'+(S.done?'':S.pool.filter(function(t){return!t.used}).map(function(t){return '<button class="tile'+(D.k==='s'?' w':'')+(t.id===S.hl?' hl':'')+'" onclick="tap('+t.id+')">'+t.v+'</button>'}).join(''))+'</div>';
+ }
+ h+='<div class="say">'+MS+'<div class="bub'+(S.done?' ok':S.sh?' e sh':'')+'" role="status">'+(S.msg||'Ayo, aku temani kamu! 🔍')+'</div></div>'
+ +(S.done?'<button class="go" onclick="start('+S.l+','+(S.i+1)+')">Lanjut ▶</button>':'')+'</div></div>';
+ app.innerHTML=h;
+}
+function win(){
+ S.done=true;stars++;done[S.l]=Math.max(done[S.l],S.i+1);S.msg='Hebat, '+name+'! Misi berhasil 🎉';
+ log.push({lv:L[S.l].n,item:S.label,err:S.err,hint:S.hint});
+ draw();boom();setTimeout(function(){say(S.say)},500);
+}
+function tap(id){
+ if(S.done)return;
+ var t=S.pool.filter(function(x){return x.id===id})[0],need=S.target[S.placed.length];
+ if(t.v===need){t.used=true;S.placed.push(t.v);S.se=0;S.hl=null;S.sh=false;S.msg='';
+  if(S.placed.length===S.target.length)return win();
+  if(L[S.l].k==='s'&&t.v!=='.')say(t.v);
+ }else{
+  S.err++;S.se++;S.msg='Hampir! Coba yang lain ya 🙂';S.sh=true;
+  if(S.se===2){S.hint++;S.hl=S.pool.filter(function(x){return!x.used&&x.v===need})[0].id;S.msg='Petunjuk: tile yang menyala ✨'}
+ }
+ draw();
+}
+function pick(k){
+ var o=S.opts[k];
+ if(o.ok)return win();
+ o.x=true;S.err++;S.sh=true;S.msg='Belum tepat. Cek kapital, jarak antarkata, dan titik. Coba lagi ya 🙂';
+ if(S.err>=2)S.hint=1;
+ draw();
+}
+function finish(l){
+ app.innerHTML='<div class="scr" style="--c:'+L[l].c+'"><div class="card"><div class="trophy">🏆</div><h1>Misi selesai!</h1><p>'+name+' berhasil menyelesaikan '+L[l].n+'.</p><span class="badge">⭐ '+stars+'</span><br>'
+ +(l<L.length-1?'<button class="go" onclick="start('+(l+1)+',0)">Level berikutnya ▶</button><br>':'')+'<button class="ghost" style="margin-top:14px" onclick="home()">Ke menu</button></div></div>';
+ say('Hebat! Misi selesai.');boom();
+}
+function report(){
+ var t='Catatan sesi (Salah = jumlah pilihan keliru; Bantuan = jumlah petunjuk otomatis)\n'+log.map(function(r){return r.lv+' | '+r.item+' | salah: '+r.err+' | bantuan: '+r.hint}).join('\n');
+ app.innerHTML='<div class="scr" style="--c:#1B2A4A"><div class="top"><button class="ghost" onclick="home()">← Menu</button></div><h2 style="margin-top:14px">Catatan untuk pendamping</h2>'
+ +(log.length?'<table><tr><th>Level</th><th>Soal</th><th>Salah</th><th>Bantuan</th></tr>'+log.map(function(r){return '<tr><td>'+r.lv+'</td><td>'+r.item+'</td><td>'+r.err+'</td><td>'+r.hint+'</td></tr>'}).join('')+'</table><textarea readonly>'+t+'</textarea>':'<p>Belum ada misi yang diselesaikan.</p>')
+ +'<p style="color:var(--mut)">Tambahkan catatan sendiri: jenis bantuan yang kamu berikan dan ekspresi anak (semangat, bosan, bingung). Catatan ini hilang jika halaman ditutup, jadi salin atau foto sebelum keluar.</p></div>';
+}
+home();
+</script>
+</body>
+</html>
